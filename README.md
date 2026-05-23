@@ -25,10 +25,17 @@ Raw CSV Files
 - **Dashboard:** Databricks AI/BI Dashboard
  
 ## Project Structure
-notebooks/
-├── 01_bronze_exploration.sql    # Raw data profiling
-├── 02_silver_transformation.sql # Data cleaning & standardisation
-└── 03_gold_aggregation.sql      # Aggregations & recommendations
+```
+
+CineRec/
+
+├── 01_bronze_exploration.sql    
+
+├── 02_silver_transformation.sql
+
+└── 03_gold_aggregation.sql      
+
+```
 
 ## Data Pipeline
  
