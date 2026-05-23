@@ -1,0 +1,295 @@
+{
+  "datasets": [
+    {
+      "name": "a2e0a8bd",
+      "displayName": "top_movies",
+      "queryLines": [
+        "select title, avg_rating, total_votes\r\n",
+        "FROM cinerec.cinerec_gold.top_movies\r\n",
+        "ORDER BY avg_rating DESC\r\n",
+        "LIMIT 10"
+      ]
+    },
+    {
+      "name": "51aa1b59",
+      "displayName": "genre_popularity",
+      "queryLines": [
+        "select genre,avg_rating,total_votes from\r\n",
+        "cinerec.cinerec_gold.genre_popularity \r\n",
+        "order by total_votes desc"
+      ]
+    },
+    {
+      "name": "f5fa90b6",
+      "displayName": "ratings_distribution",
+      "queryLines": [
+        "select rating, count(*) as count \r\n",
+        "from cinerec.cinerec_silver.ratings\r\n",
+        "group by rating\r\n",
+        "order by rating"
+      ]
+    },
+    {
+      "name": "e8d79e6f",
+      "displayName": "recommendations",
+      "queryLines": [
+        "select title,count(userId) as recommended_to_users,avg_rating\r\n",
+        "from cinerec.cinerec_gold.recommendations\r\n",
+        "group by title, avg_rating\r\n",
+        "order by recommended_to_users desc\r\n",
+        "LIMIT 20"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "7a1240e0",
+      "displayName": "Top Movies",
+      "layout": [
+        {
+          "widget": {
+            "name": "top",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a2e0a8bd",
+                  "fields": [
+                    {
+                      "name": "title",
+                      "expression": "`title`"
+                    },
+                    {
+                      "name": "avg_rating",
+                      "expression": "`avg_rating`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 Highest Rated Movies"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "title",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg_rating",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 10,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "9257e33d",
+      "displayName": "Popular Genres",
+      "layout": [
+        {
+          "widget": {
+            "name": "popular-gen",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "51aa1b59",
+                  "fields": [
+                    {
+                      "name": "genre",
+                      "expression": "`genre`"
+                    },
+                    {
+                      "name": "total_votes",
+                      "expression": "`total_votes`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Popular Genres"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "genre",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "total_votes",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 9,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "b7d7a724",
+      "displayName": "Rating Distriibution",
+      "layout": [
+        {
+          "widget": {
+            "name": "r",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f5fa90b6",
+                  "fields": [
+                    {
+                      "name": "rating",
+                      "expression": "`rating`"
+                    },
+                    {
+                      "name": "sum(count)",
+                      "expression": "SUM(`count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Rating Distribution"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "rating",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 8,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "12a21e8f",
+      "displayName": "Recommendations",
+      "layout": [
+        {
+          "widget": {
+            "name": "most-recommended-movies",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e8d79e6f",
+                  "fields": [
+                    {
+                      "name": "avg_rating",
+                      "expression": "`avg_rating`"
+                    },
+                    {
+                      "name": "title",
+                      "expression": "`title`"
+                    },
+                    {
+                      "name": "recommended_to_users",
+                      "expression": "`recommended_to_users`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Most Recommended Movies"
+              },
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "avg_rating"
+                  },
+                  {
+                    "fieldName": "title"
+                  },
+                  {
+                    "fieldName": "recommended_to_users"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
